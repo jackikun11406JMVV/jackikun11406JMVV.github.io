@@ -381,10 +381,10 @@ def main() -> int:
 
     schema_requirements = {
         "home": ({"Person", "Organization", "WebSite", "WebPage", "ProfilePage", "CollectionPage", "CreativeWorkSeries"}, language_clusters[0]),
-        "perez": ({"Person", "Organization", "BookPage", "Book", "BreadcrumbList", "FAQPage"}, language_clusters[1]),
-        "jara": ({"Person", "Organization", "BookPage", "Book", "BreadcrumbList"}, language_clusters[2]),
+        "perez": ({"Person", "Organization", "WebPage", "Book", "BreadcrumbList", "FAQPage"}, language_clusters[1]),
+        "jara": ({"Person", "Organization", "WebPage", "Book", "BreadcrumbList"}, language_clusters[2]),
         "origin": ({"Person", "Article", "BreadcrumbList", "FAQPage"}, language_clusters[3]),
-        "saint": ({"BookPage", "Book", "BreadcrumbList"}, language_clusters[4]),
+        "saint": ({"WebPage", "Book", "BreadcrumbList"}, language_clusters[4]),
     }
     for cluster_name, (required_types, paths) in schema_requirements.items():
         for relative_path in paths:
