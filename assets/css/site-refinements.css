@@ -19,3 +19,13 @@
 .sample-transcript{scroll-margin-top:115px}.image-lightbox-transcript:not([hidden]){display:block;margin-top:14px}
 
 .guide-index>summary,.sample-transcript>summary{list-style-position:inside}.toc-wrap{padding:20px 0}
+
+/* Mejoras locales 2026-12-11: contacto visible, resúmenes de guías, subtítulo Jara. */
+.contact-actions{display:grid;gap:14px;justify-items:center}
+.contact-socials{display:flex;gap:10px;align-items:center;font-size:15px}
+.contact-socials a{color:#703421;text-underline-offset:4px}
+.guide-audience-summary{padding:34px 0 6px}
+.guide-audience-card{border:1px solid #cbb48b;border-radius:16px;background:#fff8e8;color:#392b21;padding:24px 28px;box-shadow:0 10px 28px rgba(66,35,17,.08)}
+.guide-audience-card p{margin:8px 0 0;font-size:17px;line-height:1.7;max-width:78ch}
+.jara-subtitle{font-size:clamp(19px,2.4vw,24px);font-style:italic;line-height:1.45;margin:10px 0 4px}
+@media(max-width:650px){.guide-audience-card{padding:20px}.guide-audience-card p{font-size:16px}.contact-actions{justify-items:stretch;text-align:center}}
