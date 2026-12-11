@@ -29,3 +29,10 @@
 .guide-audience-card p{margin:8px 0 0;font-size:17px;line-height:1.7;max-width:78ch}
 .jara-subtitle{font-size:clamp(19px,2.4vw,24px);font-style:italic;line-height:1.45;margin:10px 0 4px}
 @media(max-width:650px){.guide-audience-card{padding:20px}.guide-audience-card p{font-size:16px}.contact-actions{justify-items:stretch;text-align:center}}
+
+/* Hero móvil nítido 2026-12-11: recorte en alta resolución desde el original
+   (ratoncito, Jara y catedral) en lugar de la versión 720px estirada. */
+@media(max-width:720px){
+  .hero-art{background-image:url("../../images/hero-cuentos-v5-movil.webp")!important;opacity:1!important;background-size:cover!important;background-position:60% 82%!important}
+  .hero:before{background:linear-gradient(180deg,rgba(248,237,207,.86) 0%,rgba(248,237,207,.55) 30%,rgba(248,237,207,.14) 52%,transparent 68%)!important}
+}
