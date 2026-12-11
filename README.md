@@ -1,7 +1,7 @@
 # Web oficial de Juan Manuel Vela Vacas
 
 Sitio estático multilingüe (español, inglés y francés) publicado con GitHub Pages:
-[jackikun11406jmvv.github.io](https://jackikun11406jmvv.github.io/).
+[cuentosjmvv.es](https://cuentosjmvv.es/).
 
 ## Comprobación antes de publicar
 

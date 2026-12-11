@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_ORIGIN = "https://jackikun11406jmvv.github.io"
+SITE_ORIGIN = "https://cuentosjmvv.es"
 SITEMAP_NS = {
     "s": "http://www.sitemaps.org/schemas/sitemap/0.9",
     "image": "http://www.google.com/schemas/sitemap-image/1.1",
@@ -551,6 +551,14 @@ def main() -> int:
     for image in image_files:
         if image.stat().st_size > file_budget:
             fail(errors, image, f"supera el presupuesto individual de 600 KiB ({image.stat().st_size / 1024:.0f} KiB)")
+
+    cname_path = ROOT / "CNAME"
+    expected_domain = urlparse(SITE_ORIGIN).netloc
+    if not cname_path.exists() or cname_path.read_text(encoding="utf-8").strip() != expected_domain:
+        errors.append(f"CNAME: debe contener exactamente {expected_domain}")
+    robots_text = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if f"Sitemap: {SITE_ORIGIN}/sitemap.xml" not in robots_text:
+        errors.append(f"robots.txt: debe referenciar {SITE_ORIGIN}/sitemap.xml")
 
     sitemap_path = ROOT / "sitemap.xml"
     sitemap = ElementTree.parse(sitemap_path)

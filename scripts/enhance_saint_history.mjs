@@ -103,11 +103,11 @@ for (const page of pages) {
         "@type": "Article",
         headline: data.title,
         description: data.description,
-        image: "https://jackikun11406jmvv.github.io/images/es/san-nicolas-alicante.webp",
+        image: "https://cuentosjmvv.es/images/es/san-nicolas-alicante.webp",
         author: { "@type": "Person", name: "Juan Manuel Vela Vacas" },
         dateModified: "2026-10-09",
         inLanguage: page.locale,
-        mainEntityOfPage: `https://jackikun11406jmvv.github.io/${page.locale === "es" ? "" : `${page.locale}/`}origen-san-nicolas-papa-noel.html`,
+        mainEntityOfPage: `https://cuentosjmvv.es/${page.locale === "es" ? "" : `${page.locale}/`}origen-san-nicolas-papa-noel.html`,
       },
       {
         "@type": "FAQPage",
