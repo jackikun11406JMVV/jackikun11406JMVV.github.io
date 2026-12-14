@@ -40,6 +40,10 @@
       <image:loc>https://cuentosjmvv.es/images/perez-coloma/raton-perez-coloma-palacio-real.webp</image:loc>
       <image:caption>Dos miembros de la familia Pérez frente al Palacio Real de Madrid.</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/en/perez-tooth-fairy.webp</image:loc>
+      <image:caption>El Ratoncito Pérez y el Hada de los Dientes, colegas de oficio.</image:caption>
+    </image:image>
   </url>
 
   <url>
@@ -95,6 +99,10 @@
       <image:loc>https://cuentosjmvv.es/images/es/san-nicolas-cover.webp</image:loc>
       <image:caption>Portada del cuento ilustrado El origen de Papá Noel: San Nicolás</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/en/san-nicolas-three-kings.webp</image:loc>
+      <image:caption>San Nicolás se encuentra con los Reyes Magos, Melchor, Gaspar y Baltasar.</image:caption>
+    </image:image>
   </url>
 
   <url>
@@ -134,6 +142,10 @@
     <image:image>
       <image:loc>https://cuentosjmvv.es/images/perez-coloma/raton-perez-coloma-palacio-real.webp</image:loc>
       <image:caption>Two members of the Pérez family in front of the Royal Palace of Madrid.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/en/perez-tooth-fairy.webp</image:loc>
+      <image:caption>Little Mouse Pérez and the Tooth Fairy, colleagues on a very busy night.</image:caption>
     </image:image>
   </url>
 
@@ -190,6 +202,10 @@
       <image:loc>https://cuentosjmvv.es/images/es/san-nicolas-cover.webp</image:loc>
       <image:caption>Cover of the illustrated story The Origin of Santa Claus: Saint Nicholas</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/en/san-nicolas-three-kings.webp</image:loc>
+      <image:caption>Saint Nicholas meets the Three Wise Men, Melchor, Gaspar and Baltasar.</image:caption>
+    </image:image>
   </url>
 
   <url>
@@ -229,6 +245,10 @@
     <image:image>
       <image:loc>https://cuentosjmvv.es/images/perez-coloma/raton-perez-coloma-palacio-real.webp</image:loc>
       <image:caption>Deux membres de la famille Pérez devant le Palais royal de Madrid.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/en/perez-tooth-fairy.webp</image:loc>
+      <image:caption>Le Ratoncito Pérez et la fée des dents, collègues de métier.</image:caption>
     </image:image>
   </url>
 
@@ -284,6 +304,10 @@
     <image:image>
       <image:loc>https://cuentosjmvv.es/images/es/san-nicolas-cover.webp</image:loc>
       <image:caption>Couverture du conte illustré L'origine du Père Noël : Saint Nicolas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/en/san-nicolas-three-kings.webp</image:loc>
+      <image:caption>Saint Nicolas rencontre les Rois mages, Melchior, Gaspard et Balthazar.</image:caption>
     </image:image>
   </url>
 
