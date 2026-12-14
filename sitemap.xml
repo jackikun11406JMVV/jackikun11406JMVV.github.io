@@ -321,4 +321,22 @@
     </image:image>
   </url>
 
+  <url>
+    <loc>https://cuentosjmvv.es/en/prensa.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/juan-manuel-autor.webp</image:loc>
+      <image:caption>Juan Manuel Vela Vacas, author of illustrated children's books from Jerez, Spain.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://cuentosjmvv.es/fr/prensa.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://cuentosjmvv.es/images/juan-manuel-autor.webp</image:loc>
+      <image:caption>Juan Manuel Vela Vacas, auteur de contes illustrés pour enfants depuis Jerez.</image:caption>
+    </image:image>
+  </url>
+
 </urlset>
