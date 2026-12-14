@@ -27,6 +27,11 @@ PEREZ_HARDBACK_SCHEMA_COPIES = 3
 PEREZ_PREVIOUS_HARDBACK_ISBN = "9798195889562"
 PEREZ_PREVIOUS_HARDBACK_SCHEMA_COPIES = 3
 GOODREADS_AUTHOR_URL = "https://www.goodreads.com/author/show/70320935.Don_Juan_Manuel_Vela_Vacas"
+VISIBLE_ISBNS_BY_PAGE = {
+    "prensa.html": {PEREZ_HARDBACK_ISBN, SAN_NICOLAS_ISBN},
+    "en/press.html": {PEREZ_HARDBACK_ISBN, SAN_NICOLAS_ISBN},
+    "fr/presse.html": {PEREZ_HARDBACK_ISBN, SAN_NICOLAS_ISBN},
+}
 VISIBLE_ISBN_BY_PAGE = {
     "el-origen-del-ratoncito-perez.html": PEREZ_HARDBACK_ISBN,
     "en/el-origen-del-ratoncito-perez.html": PEREZ_HARDBACK_ISBN,
@@ -317,10 +322,13 @@ def main() -> int:
         }
         relative_path = path.relative_to(ROOT).as_posix()
         expected_visible_isbn = VISIBLE_ISBN_BY_PAGE.get(relative_path)
-        if visible_isbns and visible_isbns != {expected_visible_isbn}:
+        expected_visible_isbns = VISIBLE_ISBNS_BY_PAGE.get(
+            relative_path, {expected_visible_isbn} if expected_visible_isbn else set()
+        )
+        if visible_isbns and visible_isbns != expected_visible_isbns:
             fail(errors, path, f"ISBN visible incorrecto: {sorted(visible_isbns)}")
-        if expected_visible_isbn and expected_visible_isbn not in visible_isbns:
-            fail(errors, path, f"falta el ISBN visible de la edición disponible: {expected_visible_isbn}")
+        if expected_visible_isbns and not expected_visible_isbns.issubset(visible_isbns):
+            fail(errors, path, f"faltan ISBN visibles de las ediciones disponibles: {sorted(expected_visible_isbns - visible_isbns)}")
         if SAN_NICOLAS_LEGAL_DEPOSIT in html_without_json_ld:
             fail(errors, path, "el depósito legal no debe mostrarse fuera de los datos estructurados")
 
@@ -368,6 +376,7 @@ def main() -> int:
         ["jara-la-noble-ppp.html", "en/jara-la-noble-ppp.html", "fr/jara-la-noble-ppp.html"],
         ["origen-ratoncito-perez.html", "en/origen-ratoncito-perez.html", "fr/origen-ratoncito-perez.html"],
         ["san-nicolas.html", "en/san-nicolas.html", "fr/san-nicolas.html"],
+        ["prensa.html", "en/press.html", "fr/presse.html"],
     ]
     for cluster in language_clusters:
         # La pagina editorial de origen puede tener una estructura distinta por idioma
@@ -566,8 +575,8 @@ def main() -> int:
     locs = [node.text.strip() for node in sitemap.findall(".//s:loc", SITEMAP_NS) if node.text]
     if len(locs) != len(set(locs)):
         fail(errors, sitemap_path, "contiene URLs duplicadas")
-    if len(locs) != 18:
-        fail(errors, sitemap_path, f"debe contener 18 páginas publicables y contiene {len(locs)}")
+    if len(locs) != 21:
+        fail(errors, sitemap_path, f"debe contener 21 páginas publicables y contiene {len(locs)}")
 
     expected_saint_images = {
         f"{SITE_ORIGIN}/images/es/san-nicolas-hero.webp",
