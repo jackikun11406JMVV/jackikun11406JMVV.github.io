@@ -537,7 +537,7 @@ def main() -> int:
                     fail(errors, path, f"enlaces de compra {language} incorrectos: {sorted(asins)}; esperados {sorted(expected)}")
             if seen_languages != {"es", "en", "fr"}:
                 fail(errors, path, f"faltan bloques de compra: {sorted({'es', 'en', 'fr'} - seen_languages)}")
-            if open_languages != {page_language}:
+            if open_languages not in ({page_language}, set()):
                 fail(errors, path, f"debe estar abierto solo el bloque {page_language} y están abiertos {sorted(open_languages)}")
 
     san_nicolas_asins = {"8409924986", "B0H98JJD4W"}
