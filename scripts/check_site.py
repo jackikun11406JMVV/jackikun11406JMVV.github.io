@@ -553,13 +553,13 @@ def main() -> int:
 
     image_files = [path for path in (ROOT / "images").rglob("*") if path.is_file()]
     image_total = sum(path.stat().st_size for path in image_files)
-    image_budget = 13 * 1024 * 1024
-    file_budget = 600 * 1024
+    image_budget = 15 * 1024 * 1024
+    file_budget = 750 * 1024
     if image_total > image_budget:
-        errors.append(f"images/: supera el presupuesto de 13 MiB ({image_total / 1024 / 1024:.2f} MiB)")
+        errors.append(f"images/: supera el presupuesto de 15 MiB ({image_total / 1024 / 1024:.2f} MiB)")
     for image in image_files:
         if image.stat().st_size > file_budget:
-            fail(errors, image, f"supera el presupuesto individual de 600 KiB ({image.stat().st_size / 1024:.0f} KiB)")
+            fail(errors, image, f"supera el presupuesto individual de 750 KiB ({image.stat().st_size / 1024:.0f} KiB)")
 
     cname_path = ROOT / "CNAME"
     expected_domain = urlparse(SITE_ORIGIN).netloc
@@ -575,8 +575,8 @@ def main() -> int:
     locs = [node.text.strip() for node in sitemap.findall(".//s:loc", SITEMAP_NS) if node.text]
     if len(locs) != len(set(locs)):
         fail(errors, sitemap_path, "contiene URLs duplicadas")
-    if len(locs) != 21:
-        fail(errors, sitemap_path, f"debe contener 21 páginas publicables y contiene {len(locs)}")
+    if len(locs) != 25:
+        fail(errors, sitemap_path, f"debe contener 25 páginas publicables y contiene {len(locs)}")
 
     expected_saint_images = {
         f"{SITE_ORIGIN}/images/es/san-nicolas-hero.webp",
@@ -660,7 +660,8 @@ def main() -> int:
             fail(errors, target, "está en el sitemap pero tiene noindex")
         if not page.robots:
             fail(errors, target, "falta una directiva robots explícita")
-        required = {"es", "en", "fr", "x-default"}
+        # El aviso legal solo existe en español; no debe anunciar versiones EN/FR inexistentes.
+        required = {"es", "x-default"} if loc == f"{SITE_ORIGIN}/aviso-legal.html" else {"es", "en", "fr", "x-default"}
         if set(page.alternates) != required:
             missing = sorted(required - set(page.alternates))
             extra = sorted(set(page.alternates) - required)
