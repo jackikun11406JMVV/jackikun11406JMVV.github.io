@@ -419,7 +419,7 @@ def main() -> int:
     # ediciones en español) también es válido. No se admite ningún otro
     # conjunto: ni ediciones de otro idioma ni ediciones a medias.
     san_edition_options_by_page = {
-        "san-nicolas.html": (san_spanish_edition_ids,),
+        "san-nicolas.html": (san_spanish_edition_ids | {f"{san_work_id}/lang-fr/kindle"},),
         "en/san-nicolas.html": (san_spanish_edition_ids | {f"{san_work_id}/lang-en/kindle"},),
         "fr/san-nicolas.html": (
             san_spanish_edition_ids,
@@ -569,7 +569,7 @@ def main() -> int:
     # enlace, también es válida hasta que se suba la preparada.
     san_spanish_asins = {"8409924986", "B0H98JJD4W"}
     san_asin_options_by_page = {
-        "san-nicolas.html": (san_spanish_asins,),
+        "san-nicolas.html": (san_spanish_asins | {"B0HXBMRSMW"},),
         "en/san-nicolas.html": (san_spanish_asins | {"B0HXC7YDQN"},),
         "fr/san-nicolas.html": (san_spanish_asins, san_spanish_asins | {"B0HXBMRSMW"}),
     }
