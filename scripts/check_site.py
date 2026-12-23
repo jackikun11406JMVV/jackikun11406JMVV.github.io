@@ -409,10 +409,24 @@ def main() -> int:
                     fail(errors, path, f"debe declarar una sola FAQPage y declara {faq_count}")
 
     san_work_id = f"{SITE_ORIGIN}/#san-nicolas-work"
-    san_edition_ids = {
+    san_spanish_edition_ids = {
         f"{san_work_id}/lang-es/hardcover",
         f"{san_work_id}/lang-es/kindle",
     }
+    # Cada ficha agrupa las ediciones en español y, cuando ya existe, el
+    # Kindle en su propio idioma. La ficha francesa preparada añade
+    # lang-fr/kindle; hasta que se suba, su estado actual (solo las
+    # ediciones en español) también es válido. No se admite ningún otro
+    # conjunto: ni ediciones de otro idioma ni ediciones a medias.
+    san_edition_options_by_page = {
+        "san-nicolas.html": (san_spanish_edition_ids,),
+        "en/san-nicolas.html": (san_spanish_edition_ids | {f"{san_work_id}/lang-en/kindle"},),
+        "fr/san-nicolas.html": (
+            san_spanish_edition_ids,
+            san_spanish_edition_ids | {f"{san_work_id}/lang-fr/kindle"},
+        ),
+    }
+    san_examples_by_page: dict[str, set[str]] = {}
     for relative_path in language_clusters[4]:
         path = (ROOT / relative_path).resolve()
         nodes = [node for data in json_ld_by_page.get(path, []) for node in json_ld_nodes(data)]
@@ -423,9 +437,18 @@ def main() -> int:
             for item in work.get("workExample", [])
             if isinstance(item, dict) and isinstance(item.get("@id"), str)
         }
-        if examples != san_edition_ids:
-            fail(errors, path, f"la obra de San Nicolás no agrupa correctamente sus ediciones: {sorted(examples)}")
-        for edition_id in san_edition_ids:
+        san_examples_by_page[relative_path] = examples
+        if examples not in san_edition_options_by_page[relative_path]:
+            expected = " o ".join(
+                str(sorted(option)) for option in san_edition_options_by_page[relative_path]
+            )
+            fail(
+                errors,
+                path,
+                "la obra de San Nicolás no agrupa correctamente sus ediciones: "
+                f"{sorted(examples)}; esperadas {expected}",
+            )
+        for edition_id in examples:
             edition = nodes_by_id.get(edition_id, {})
             example_of_work = edition.get("exampleOfWork", {})
             if not isinstance(example_of_work, dict) or example_of_work.get("@id") != san_work_id:
@@ -540,16 +563,45 @@ def main() -> int:
             if open_languages not in ({page_language}, set()):
                 fail(errors, path, f"debe estar abierto solo el bloque {page_language} y están abiertos {sorted(open_languages)}")
 
-    san_nicolas_asins = {"8409924986", "B0H98JJD4W"}
-    for path in [ROOT / "san-nicolas.html", ROOT / "en/san-nicolas.html", ROOT / "fr/san-nicolas.html"]:
+    # Como en los datos estructurados: enlaces a las ediciones en español y,
+    # cuando ya existe, al Kindle en el idioma de la ficha (EN: B0HXC7YDQN;
+    # FR preparada: B0HXBMRSMW). La ficha francesa actual, aún sin ese
+    # enlace, también es válida hasta que se suba la preparada.
+    san_spanish_asins = {"8409924986", "B0H98JJD4W"}
+    san_asin_options_by_page = {
+        "san-nicolas.html": (san_spanish_asins,),
+        "en/san-nicolas.html": (san_spanish_asins | {"B0HXC7YDQN"},),
+        "fr/san-nicolas.html": (san_spanish_asins, san_spanish_asins | {"B0HXBMRSMW"}),
+    }
+    san_kindle_by_page = {
+        "en/san-nicolas.html": ("B0HXC7YDQN", f"{san_work_id}/lang-en/kindle"),
+        "fr/san-nicolas.html": ("B0HXBMRSMW", f"{san_work_id}/lang-fr/kindle"),
+    }
+    for relative_path in language_clusters[4]:
+        path = ROOT / relative_path
         html = path.read_text(encoding="utf-8")
         asins = set(re.findall(r"amazon\.es/dp/([A-Z0-9]+)", html))
-        if asins != san_nicolas_asins:
+        if asins not in san_asin_options_by_page[relative_path]:
+            expected = " o ".join(
+                str(sorted(option)) for option in san_asin_options_by_page[relative_path]
+            )
             fail(
                 errors,
                 path,
-                f"enlaces de compra de San Nicolás incorrectos: {sorted(asins)}; esperados {sorted(san_nicolas_asins)}",
+                f"enlaces de compra de San Nicolás incorrectos: {sorted(asins)}; esperados {expected}",
             )
+        # El enlace de compra y la edición declarada deben ir juntos: una
+        # ficha a medias (ASIN sin edición o edición sin ASIN) no pasa.
+        if relative_path in san_kindle_by_page:
+            kindle_asin, kindle_edition_id = san_kindle_by_page[relative_path]
+            if (kindle_asin in asins) != (kindle_edition_id in san_examples_by_page[relative_path]):
+                fail(
+                    errors,
+                    path,
+                    "el Kindle en el idioma de la ficha debe aparecer a la vez en los "
+                    f"enlaces de compra ({kindle_asin}) y en las ediciones declaradas "
+                    f"({kindle_edition_id})",
+                )
 
     image_files = [path for path in (ROOT / "images").rglob("*") if path.is_file()]
     image_total = sum(path.stat().st_size for path in image_files)
@@ -578,12 +630,21 @@ def main() -> int:
     if len(locs) != 25:
         fail(errors, sitemap_path, f"debe contener 25 páginas publicables y contiene {len(locs)}")
 
-    expected_saint_images = {
+    # Las ilustraciones interiores son las mismas en los tres idiomas, pero
+    # cada ficha anuncia en el sitemap la portada de su propio idioma.
+    saint_common_images = {
         f"{SITE_ORIGIN}/images/es/san-nicolas-hero.webp",
-        f"{SITE_ORIGIN}/images/es/san-nicolas-cover.webp",
         f"{SITE_ORIGIN}/images/es/san-nicolas-joven.webp",
         f"{SITE_ORIGIN}/images/es/san-nicolas-pieten.webp",
         f"{SITE_ORIGIN}/images/es/san-nicolas-reyes-magos.webp",
+    }
+    expected_saint_images_by_loc = {
+        f"{SITE_ORIGIN}/san-nicolas.html": saint_common_images
+        | {f"{SITE_ORIGIN}/images/es/san-nicolas-cover.webp"},
+        f"{SITE_ORIGIN}/en/san-nicolas.html": saint_common_images
+        | {f"{SITE_ORIGIN}/images/en/san-nicolas-cover.webp"},
+        f"{SITE_ORIGIN}/fr/san-nicolas.html": saint_common_images
+        | {f"{SITE_ORIGIN}/images/fr/san-nicolas-cover.webp"},
     }
     for url_node in sitemap_urls:
         loc_node = url_node.find("s:loc", SITEMAP_NS)
@@ -609,11 +670,8 @@ def main() -> int:
                 sitemap_path,
                 f"lastmod {lastmod} anterior a dateModified {max(structured_dates)} para {loc}",
             )
-        if loc in {
-            f"{SITE_ORIGIN}/san-nicolas.html",
-            f"{SITE_ORIGIN}/en/san-nicolas.html",
-            f"{SITE_ORIGIN}/fr/san-nicolas.html",
-        }:
+        if loc in expected_saint_images_by_loc:
+            expected_saint_images = expected_saint_images_by_loc[loc]
             image_urls = {
                 node.text.strip()
                 for node in url_node.findall("image:image/image:loc", SITEMAP_NS)
