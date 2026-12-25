@@ -56,3 +56,9 @@
 .press-page .press-card p{font-size:16px!important;line-height:1.5}
 .press-page .press-card .btn{font-size:14px;padding:10px 14px}
 }
+
+/* Overflow móvil contacto 2026-12-25: redes en varias líneas, tarjeta sin desbordar */
+.professional-contact-card,.professional-contact-card>*{min-width:0;box-sizing:border-box}
+.contact-socials{flex-wrap:wrap;justify-content:center;max-width:100%}
+.professional-contact .eyebrow{overflow-wrap:break-word}
+@media(max-width:700px){.professional-contact-card{grid-template-columns:minmax(0,1fr)}.contact-actions{min-width:0}}
